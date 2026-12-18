@@ -871,15 +871,68 @@ ul {
    Scroll Reveal
    =========================== */
 
-.reveal {
+/* The scroll-reveal is an ENHANCEMENT, not the default state.
+   It used to be `.reveal { opacity: 0 }` unconditionally, which meant the
+   page depended on JavaScript to become visible at all: six sections on
+   sponsors.html, four on about.html and tryouts.html. If main.js failed to
+   load or threw, those pages rendered as a header above empty space -- not
+   degraded, blank. The `.js` class is set by an inline script in <head>, so
+   without JavaScript these rules never apply and the content is simply
+   there. */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Motion is a preference, and for people with vestibular disorders it is a
+   medical one. Everything still appears -- it just stops moving to do it. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible only when focused: the first tab stop on every page, so a keyboard
+   user is not made to walk the whole nav before reaching the content. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--gold);
+  color: #050505;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* The skip target takes focus programmatically; it must not draw a ring as
+   though it were an interactive control. */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* ===========================

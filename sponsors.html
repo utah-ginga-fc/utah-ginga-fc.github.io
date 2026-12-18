@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Sponsor Utah Futsal | Utah Ginga Futsal Club Sponsorship</title>
   <meta name="description"
     content="Sponsor Utah Ginga Futsal Club and support youth futsal in Utah. Multiple sponsorship tiers available — from logo placement to uniform branding and social media features.">
@@ -48,6 +49,7 @@
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="header-logo">
@@ -61,7 +63,7 @@
         <a href="tryouts.html">Tryouts</a>
         <a href="https://app.utahgingafc.com">Leagues</a>
       </nav>
-      <button class="hamburger" aria-label="Menu">
+      <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span>
         <span></span>
         <span></span>
@@ -69,7 +71,7 @@
     </div>
   </header>
 
-  <nav class="mobile-nav">
+  <nav class="mobile-nav" id="mobile-nav">
     <a href="index.html">Home</a>
     <a href="about.html">About Us</a>
     <a href="sponsors.html">Sponsors</a>
@@ -77,7 +79,7 @@
     <a href="https://app.utahgingafc.com">Leagues</a>
   </nav>
 
-  <section class="page-header">
+  <section class="page-header" id="main" tabindex="-1">
     <h1>Sponsorship</h1>
     <p>Help us grow the game of futsal in Utah.</p>
   </section>
@@ -90,7 +92,7 @@
 
     <div class="card-grid">
       <div class="card reveal">
-        <div class="card-icon">&#129693;</div>
+        <div class="card-icon" aria-hidden="true">&#129693;</div>
         <h3>Bronze &mdash; Supporter</h3>
         <ul>
           <li>Logo on our website</li>
@@ -101,7 +103,7 @@
           Started</a>
       </div>
       <div class="card tier-gold reveal">
-        <div class="card-icon">&#127942;</div>
+        <div class="card-icon" aria-hidden="true">&#127942;</div>
         <h3>Gold &mdash; Champion</h3>
         <ul>
           <li>Logo on team uniforms</li>
@@ -113,7 +115,7 @@
           Champion</a>
       </div>
       <div class="card reveal">
-        <div class="card-icon">&#129309;</div>
+        <div class="card-icon" aria-hidden="true">&#129309;</div>
         <h3>Custom &mdash; Partner</h3>
         <ul>
           <li>Tailored sponsorship package</li>

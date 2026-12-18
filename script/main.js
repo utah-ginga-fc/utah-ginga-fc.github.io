@@ -3,18 +3,31 @@ const hamburger = document.querySelector('.hamburger');
 const mobileNav = document.querySelector('.mobile-nav');
 
 if (hamburger && mobileNav) {
+  // aria-expanded is the only thing that tells a screen reader whether the
+  // menu is open. The class toggle is what sighted users see; this is its
+  // counterpart, and it has to move with it rather than near it.
+  const setMenu = (open) => {
+    hamburger.classList.toggle('open', open);
+    mobileNav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    setMenu(!mobileNav.classList.contains('open'));
   });
 
   mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Escape closes it, and focus goes back to the control that opened it --
+  // otherwise a keyboard user dismisses the menu and lands nowhere.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+      setMenu(false);
+      hamburger.focus();
+    }
   });
 }
 
@@ -64,6 +77,13 @@ function updateVideo() {
 function updateDots() {
   document.querySelectorAll('.video-dot').forEach((dot, i) => {
     dot.classList.toggle('active', i === currentIndex);
+    // aria-current marks which one is showing. Without it the dots are four
+    // identical buttons and the active state is colour alone.
+    if (i === currentIndex) {
+      dot.setAttribute('aria-current', 'true');
+    } else {
+      dot.removeAttribute('aria-current');
+    }
   });
 }
 
