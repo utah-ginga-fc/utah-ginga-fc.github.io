@@ -301,13 +301,6 @@ ul {
   margin-bottom: var(--space-lg);
 }
 
-.hero-buttons {
-  display: flex;
-  gap: var(--space-sm);
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
 /* ===========================
    Buttons
    =========================== */
@@ -1014,17 +1007,6 @@ ul {
   .hero-logo {
     width: 90px;
     height: 90px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-    max-width: 280px;
-    justify-content: center;
   }
 
   .card {
