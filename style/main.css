@@ -369,34 +369,42 @@ ul {
    Tournament CTA Overlay
    =========================== */
 
-.tournament-overlay {
-  position: absolute;
-  top: calc(var(--space-lg) + 30px);
-  left: calc(var(--space-md) + 40px);
-  right: calc(var(--space-md) + 40px);
-  bottom: calc(var(--space-lg) + 80px);
-  z-index: 10;
+/* The season offer was an ABSOLUTELY POSITIONED overlay sitting on top of
+   the video, with a ✕ in the corner. It carried the only call to action on
+   the page, so the site invited people to dismiss its own pitch -- and the
+   dismissal was never remembered, so it returned on every load. It is now a
+   card above the video: same content, same panel, nothing to close, and the
+   video it used to cover is visible. */
+.tournament-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto var(--space-lg);
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--space-md);
-  background: rgba(5, 5, 5, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--bg-surface);
   border-radius: var(--radius-md);
   border: 1px solid rgba(0, 156, 59, 0.25);
-  transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
-.tournament-overlay.dismissed {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+/* The other audience. The season CTA goes to the league's TEAM
+   registration, which is the wrong queue for a player arriving alone -- so
+   that player is told where to go instead of bouncing. */
+.tournament-alt {
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
-.tournament-overlay::before {
+.tournament-alt a {
+  color: var(--gold);
+}
+
+.tournament-card::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -414,30 +422,6 @@ ul {
   to {
     transform: rotate(360deg);
   }
-}
-
-.overlay-dismiss {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-muted);
-  font-size: 1rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition);
-  z-index: 11;
-}
-
-.overlay-dismiss:hover {
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--text-primary);
 }
 
 .tournament-badge {
@@ -994,30 +978,8 @@ ul {
     margin-top: var(--space-sm);
   }
 
-  .tournament-overlay {
-    position: static;
-    inset: auto;
-    padding: var(--space-md);
-    border: none;
-    border-radius: var(--radius-md);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(5, 5, 5, 0.95);
-    margin-bottom: var(--space-sm);
-  }
-
-  .tournament-overlay::before {
+  .tournament-card::before {
     display: none;
-  }
-
-  .overlay-dismiss {
-    display: none;
-  }
-
-  .tournament-overlay.dismissed {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
   }
 
   .tournament-title {
@@ -1086,30 +1048,8 @@ ul {
     height: 36px;
   }
 
-  .tournament-overlay {
-    position: static;
-    inset: auto;
-    padding: var(--space-md);
-    border: none;
-    border-radius: var(--radius-md);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(5, 5, 5, 0.95);
-    margin-bottom: var(--space-sm);
-  }
-
-  .tournament-overlay::before {
+  .tournament-card::before {
     display: none;
-  }
-
-  .overlay-dismiss {
-    display: none;
-  }
-
-  .tournament-overlay.dismissed {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
   }
 
   .tournament-badge {
