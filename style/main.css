@@ -122,12 +122,38 @@ ul {
   height: 40px;
 }
 
-.header-logo span {
+/* The club lockup, matching components/wordmark.tsx in the league app
+   line for line: UTAH GINGA over FUTSAL CLUB, the second line tracked wide
+   and dropped to gold. Both marks were already Montserrat -- what made them
+   read as different typefaces was case, line count and colour, not family.
+   The 600 weight is new to this stylesheet; the Google Fonts request loaded
+   only 700 and 800, and asking for a weight that is not there gets a
+   synthesised one, which looks like a slightly wrong font rather than a
+   missing one. */
+.header-logo .wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.header-logo .wordmark-top {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  letter-spacing: 0.5px;
+}
+
+.header-logo .wordmark-sub {
+  margin-top: 2px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--gold);
 }
 
 .nav-links {
@@ -375,43 +401,84 @@ ul {
    dismissal was never remembered, so it returned on every load. It is now a
    card above the video: same content, same panel, nothing to close, and the
    video it used to cover is visible. */
-.tournament-card {
-  position: relative;
-  overflow: hidden;
-  margin: 0 auto var(--space-lg);
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-lg) var(--space-md);
+/* A STRIP, NOT A SLAB. This began as an overlay on the video, then became a
+   card above it -- at which point the section was two dark panels of almost
+   the same width stacked on each other, which read as a repeat rather than a
+   composition. It is now one full-bleed line: badge, season, action. The
+   video is its own section below, with its own heading, and the two stopped
+   competing. */
+.season-bar {
   background: var(--bg-surface);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(0, 156, 59, 0.25);
+  border-top: 1px solid rgba(0, 156, 59, 0.25);
+  border-bottom: 1px solid rgba(0, 156, 59, 0.25);
+  padding: var(--space-md);
+  text-align: center;
 }
 
-/* The other audience. The season CTA goes to the league's TEAM
-   registration, which is the wrong queue for a player arriving alone -- so
-   that player is told where to go instead of bouncing. */
-.tournament-alt {
-  margin-top: var(--space-sm);
-  font-size: 0.9rem;
+.season-bar-inner .season-badge {
+  margin-bottom: 0;
+}
+
+.season-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.season-bar-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* The detail that used to need four rows of emoji. Inline, separated by
+   dots drawn in CSS so no character is announced or has to render. */
+.season-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.tournament-alt a {
+.season-facts li + li::before {
+  content: '·';
+  margin-right: 1rem;
   color: var(--gold);
 }
 
-.tournament-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: conic-gradient(from 0deg, transparent 0%, rgba(0, 156, 59, 0.06) 25%, transparent 50%, rgba(255, 223, 0, 0.05) 75%, transparent 100%);
-  animation: ctaShimmer 8s linear infinite;
-  pointer-events: none;
-  border-radius: var(--radius-md);
+/* The season CTA goes to the league's TEAM registration, which is the wrong
+   queue for a player arriving alone -- so that player is told where to go
+   instead of bouncing. */
+.season-alt {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.season-alt a {
+  color: var(--gold);
+}
+
+.video-heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.75rem;
+  text-align: center;
+  margin: 0 0 0.25rem;
+}
+
+.video-sub {
+  text-align: center;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-md);
 }
 
 @keyframes ctaShimmer {
@@ -424,7 +491,7 @@ ul {
   }
 }
 
-.tournament-badge {
+.season-badge {
   display: inline-block;
   background: rgba(0, 156, 59, 0.15);
   border: 1px solid rgba(0, 156, 59, 0.4);
@@ -438,68 +505,6 @@ ul {
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-sm);
   position: relative;
-}
-
-.tournament-title {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.6rem;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-  position: relative;
-}
-
-.tournament-subtitle {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: var(--space-sm);
-  position: relative;
-}
-
-.tournament-highlights {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: var(--space-md);
-  position: relative;
-}
-
-.tournament-highlights li {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  color: var(--text-primary);
-  transition: border-color var(--transition), background var(--transition);
-}
-
-.tournament-highlights li:hover {
-  border-color: rgba(255, 223, 0, 0.25);
-  background: rgba(255, 223, 0, 0.04);
-}
-
-.tournament-highlights .location-item {
-  flex-basis: 100%;
-  max-width: fit-content;
-  justify-content: center;
-  margin-top: 4px;
-}
-
-.highlight-icon {
-  font-size: 1rem;
-}
-
-.tournament-btn {
-  position: relative;
-  font-size: 0.9rem;
-  padding: 0.7rem 1.8rem;
-  animation: ctaPulse 3s ease-in-out infinite;
 }
 
 @keyframes ctaPulse {
@@ -936,6 +941,23 @@ ul {
    =========================== */
 
 @media (max-width: 768px) {
+  .season-bar-title {
+    font-size: 1.2rem;
+  }
+
+  .season-facts {
+    font-size: 0.8rem;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .season-facts li + li::before {
+    margin-right: 0.75rem;
+  }
+
+  .video-heading {
+    font-size: 1.4rem;
+  }
+
   .nav-links {
     display: none;
   }
@@ -978,27 +1000,6 @@ ul {
     margin-top: var(--space-sm);
   }
 
-  .tournament-card::before {
-    display: none;
-  }
-
-  .tournament-title {
-    font-size: 1.3rem;
-  }
-
-  .tournament-subtitle {
-    font-size: 0.85rem;
-  }
-
-  .tournament-highlights li {
-    padding: 5px 10px;
-    font-size: 0.75rem;
-  }
-
-  .tournament-btn {
-    font-size: 0.8rem;
-    padding: 0.6rem 1.4rem;
-  }
 }
 
 /* ===========================
@@ -1034,7 +1035,7 @@ ul {
     padding: var(--space-lg) var(--space-sm);
   }
 
-  .header-logo span {
+  .header-logo .wordmark-top {
     font-size: 0.9rem;
   }
 
@@ -1048,41 +1049,10 @@ ul {
     height: 36px;
   }
 
-  .tournament-card::before {
-    display: none;
-  }
-
-  .tournament-badge {
+  .season-badge {
     font-size: 0.65rem;
     padding: 4px 10px;
     margin-bottom: 8px;
   }
 
-  .tournament-title {
-    font-size: 1.2rem;
-  }
-
-  .tournament-subtitle {
-    font-size: 0.8rem;
-    margin-bottom: 8px;
-  }
-
-  .tournament-highlights {
-    gap: 6px;
-    margin-bottom: var(--space-sm);
-  }
-
-  .tournament-highlights li {
-    padding: 5px 10px;
-    font-size: 0.75rem;
-  }
-
-  .highlight-icon {
-    font-size: 0.85rem;
-  }
-
-  .tournament-btn {
-    font-size: 0.8rem;
-    padding: 0.6rem 1.4rem;
-  }
 }
